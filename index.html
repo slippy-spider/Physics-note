@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পদার্থবিজ্ঞান - সংক্ষিপ্ত নোট | Year Final</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #1a1a2e;
+    background: #f0f4f8;
+  }
+
+  .cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    page-break-after: always;
+  }
+
+  .cover h1 { font-size: 36px; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; }
+  .cover h2 { font-size: 20px; font-weight: 600; color: #e94560; margin-bottom: 30px; }
+  .cover .divider { width: 80px; height: 4px; background: #e94560; margin: 20px auto; border-radius: 2px; }
+  .cover .subtitle { font-size: 15px; color: #a8b2d8; margin: 8px 0; }
+  .cover .badge {
+    margin-top: 40px;
+    background: rgba(233,69,96,0.2);
+    border: 2px solid #e94560;
+    border-radius: 30px;
+    padding: 10px 30px;
+    font-size: 14px;
+    color: #e94560;
+    font-weight: 600;
+  }
+  .toc-page {
+    background: white;
+    padding: 50px 60px;
+    page-break-after: always;
+    min-height: 100vh;
+  }
+  .toc-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f3460;
+    border-bottom: 3px solid #e94560;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+  }
+  .toc-section { margin-bottom: 25px; }
+  .toc-section-title { font-size: 16px; font-weight: 700; color: #e94560; margin-bottom: 10px; }
+  .toc-item {
+    padding: 8px 15px;
+    border-left: 3px solid #e8eaf6;
+    margin: 6px 0;
+    font-size: 13px;
+    color: #333;
+  }
+  .toc-item:hover { border-left-color: #e94560; }
+
+  .page {
+    background: white;
+    padding: 50px 60px;
+    page-break-before: always;
+  }
+
+  .chapter-header {
+    background: linear-gradient(135deg, #0f3460, #16213e);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+  }
+  .chapter-number { font-size: 12px; color: #a8b2d8; text-transform: uppercase; letter-spacing: 2px; }
+  .chapter-title { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .chapter-subject { font-size: 12px; color: #e94560; margin-top: 4px; }
+
+  .section {
+    margin-bottom: 20px;
+    border: 1px solid #e8eaf6;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .section-title {
+    background: #f0f4ff;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f3460;
+    border-left: 4px solid #0f3460;
+  }
+  .section-body { padding: 12px 18px; }
+
+  .formula-box {
+    background: #fff8e1;
+    border: 1px solid #ffd54f;
+    border-left: 4px solid #ffa000;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .formula-box .formula-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e65100;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .formula-item {
+    font-size: 13px;
+    padding: 3px 0;
+    border-bottom: 1px dashed #ffe082;
+    color: #333;
+  }
+  .formula-item:last-child { border-bottom: none; }
+
+  .key-points {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-left: 4px solid #2e7d32;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .key-points .kp-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .key-points ul { padding-left: 18px; }
+  .key-points ul li { padding: 2px 0; font-size: 13px; color: #1a2e1a; }
+
+  .definition-box {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-left: 4px solid #1565c0;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .definition-box .def-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0d47a1;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 10px 0; }
+
+  .tip-box {
+    background: #fce4ec;
+    border: 1px solid #f48fb1;
+    border-left: 4px solid #c62828;
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin: 10px 0;
+    font-size: 12px;
+    color: #880e4f;
+  }
+  .tip-box strong { display: block; margin-bottom: 4px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 10px 0;
+  }
+  th {
+    background: #0f3460;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e8eaf6;
+  }
+  tr:nth-child(even) td { background: #f8f9ff; }
+
+  @media print {
+    body { background: white; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div style="font-size:48px; margin-bottom:20px;">⚛️</div>
+  <h1>পদার্থবিজ্ঞান</h1>
+  <h2>সংক্ষিপ্ত নোট</h2>
+  <div class="divider"></div>
+  <p class="subtitle">Physics 1st Paper — অধ্যায় ৩, ৪, ৫</p>
+  <p class="subtitle">Physics 2nd Paper — অধ্যায় ৩, ৮, ৯</p>
+  <div class="badge">🎯 Year Final Exam Special</div>
+  <p style="color:#a8b2d8; margin-top:30px; font-size:12px;">NCTB পাঠ্যক্রম অনুসরণে রচিত</p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc-page">
+  <div class="toc-title">📋 বিষয়সূচি</div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">📘 Physics 1st Paper</div>
+    <div class="toc-item">অধ্যায় ৩ — গতিবিদ্যা (Kinematics)</div>
+    <div class="toc-item">অধ্যায় ৪ — নিউটনিয়ান বলবিদ্যা (Newtonian Mechanics)</div>
+    <div class="toc-item">অধ্যায় ৫ — কাজ, শক্তি ও ক্ষমতা (Work, Energy & Power)</div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">📗 Physics 2nd Paper</div>
+    <div class="toc-item">অধ্যায় ৩ — চল তড়িৎ (Current Electricity)</div>
+    <div class="toc-item">অধ্যায় ৮ — আধুনিক পদার্থবিজ্ঞানের সূচনা (Modern Physics)</div>
+    <div class="toc-item">অধ্যায় ৯ — পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান (Atomic & Nuclear Physics)</div>
+  </div>
+
+  <div class="tip-box" style="margin-top:30px;">
+    <strong>💡 পড়ার টিপস:</strong>
+    প্রতিটি chapter-এর সংজ্ঞা ও সূত্র আগে পড়ো, তারপর key points মনে রাখো। পরীক্ষার আগে formula box গুলো একবার দ্রুত চোখ বুলাও।
+  </div>
+</div>
+
+<!-- ===== PAGE 1: অধ্যায় ৩ - গতিবিদ্যা ===== -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-number">Physics 1st Paper • অধ্যায় ৩</div>
+    <div class="chapter-title">গতিবিদ্যা (Kinematics)</div>
+    <div class="chapter-subject">বস্তুর গতির বর্ণনা — কারণ ছাড়া</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📌 মূল সংজ্ঞা</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="definition-box">
+          <div class="def-title">দূরত্ব (Distance)</div>
+          বস্তু যে পথ অতিক্রম করে তার মোট দৈর্ঘ্য। স্কেলার রাশি। সর্বদা ধনাত্মক।
+        </div>
+        <div class="definition-box">
+          <div class="def-title">সরণ (Displacement)</div>
+          প্রারম্ভিক ও শেষ অবস্থানের মধ্যে সরলরৈখিক দূরত্ব। ভেক্টর রাশি। ঋণাত্মক হতে পারে।
+        </div>
+        <div class="definition-box">
+          <div class="def-title">বেগ (Velocity)</div>
+          একক সময়ে সরণ। v = Δs/Δt। ভেক্টর রাশি। একক: m/s
+        </div>
+        <div class="definition-box">
+          <div class="def-title">ত্বরণ (Acceleration)</div>
+          একক সময়ে বেগের পরিবর্তন। a = Δv/Δt। একক: m/s²। ঋণাত্মক ত্বরণ = মন্দন।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-title">⚡ সমত্বরণ গতির সমীকরণ (Equations of Motion)</div>
+    <div class="formula-item">① v = u + at &nbsp;&nbsp; [বেগ-সময় সমীকরণ]</div>
+    <div class="formula-item">② s = ut + ½at² &nbsp;&nbsp; [সরণ-সময় সমীকরণ]</div>
+    <div class="formula-item">③ v² = u² + 2as &nbsp;&nbsp; [বেগ-সরণ সমীকরণ]</div>
+    <div class="formula-item">④ s = (u+v)/2 × t &nbsp;&nbsp; [গড় বেগ ব্যবহার করে]</div>
+    <div class="formula-item">যেখানে: u = প্রাথমিক বেগ, v = চূড়ান্ত বেগ, a = ত্বরণ, t = সময়, s = সরণ</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎯 প্রক্ষেপণ গতি (Projectile Motion)</div>
+    <div class="section-body">
+      <div class="formula-box">
+        <div class="formula-title">সূত্রসমূহ</div>
+        <div class="formula-item">অনুভূমিক বেগ: u<sub>x</sub> = u cosθ (সবসময় স্থির)</div>
+        <div class="formula-item">উল্লম্ব বেগ: u<sub>y</sub> = u sinθ − gt</div>
+        <div class="formula-item">সর্বোচ্চ উচ্চতা: H = u²sin²θ / 2g</div>
+        <div class="formula-item">পাল্লা (Range): R = u²sin2θ / g</div>
+        <div class="formula-item">সময়কাল: T = 2u sinθ / g</div>
+        <div class="formula-item">সর্বোচ্চ পাল্লার শর্ত: θ = 45°</div>
+      </div>
+      <div class="key-points">
+        <div class="kp-title">মনে রাখো</div>
+        <ul>
+          <li>অনুভূমিকে কোনো ত্বরণ নেই, উল্লম্বে g = 9.8 m/s² নিচের দিকে</li>
+          <li>θ ও (90°−θ) কোণে নিক্ষিপ্ত বস্তুর পাল্লা সমান</li>
+          <li>সর্বোচ্চ বিন্দুতে শুধু অনুভূমিক বেগ থাকে</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📊 গ্রাফ বিশ্লেষণ</div>
+    <div class="section-body">
+      <table>
+        <tr><th>গ্রাফ</th><th>ঢাল (Slope)</th><th>ক্ষেত্রফল (Area)</th></tr>
+        <tr><td>সরণ-সময় (s-t)</td><td>বেগ (v)</td><td>—</td></tr>
+        <tr><td>বেগ-সময় (v-t)</td><td>ত্বরণ (a)</td><td>সরণ (s)</td></tr>
+        <tr><td>ত্বরণ-সময় (a-t)</td><td>—</td><td>বেগ পরিবর্তন (Δv)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>⚠️ পরীক্ষার টিপ:</strong>
+    সরণ-সময় গ্রাফ সরলরেখা হলে সমবেগ, বাঁকা হলে পরিবর্তনশীল বেগ। বেগ-সময় গ্রাফের নিচের ক্ষেত্রফল = সরণ।
+  </div>
+</div>
+
+<!-- ===== PAGE 2: অধ্যায় ৪ - নিউটনিয়ান বলবিদ্যা ===== -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-number">Physics 1st Paper • অধ্যায় ৪</div>
+    <div class="chapter-title">নিউটনিয়ান বলবিদ্যা (Newtonian Mechanics)</div>
+    <div class="chapter-subject">বল ও গতির মধ্যে সম্পর্ক</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📌 নিউটনের গতিসূত্র</div>
+    <div class="section-body">
+      <div class="definition-box">
+        <div class="def-title">১ম সূত্র (Law of Inertia / জড়তার সূত্র)</div>
+        বাইরে থেকে বল প্রয়োগ না করলে স্থির বস্তু স্থির থাকে এবং গতিশীল বস্তু সমবেগে চলতে থাকে।
+        <br><strong>→ জড়তার সংজ্ঞা দেয়, বলের প্রয়োজনীয়তা বোঝায়</strong>
+      </div>
+      <div class="definition-box" style="margin-top:10px;">
+        <div class="def-title">২য় সূত্র (Law of Acceleration)</div>
+        F = ma &nbsp;|&nbsp; বস্তুর ত্বরণ প্রযুক্ত বলের সমানুপাতিক এবং ভরের ব্যস্তানুপাতিক।
+        <br><strong>→ বলের পরিমাণ নির্ণয়ের সূত্র</strong>
+      </div>
+      <div class="definition-box" style="margin-top:10px;">
+        <div class="def-title">৩য় সূত্র (Action-Reaction)</div>
+        প্রতিটি ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।
+        <br><strong>→ বল সবসময় জোড়ায় কাজ করে, কিন্তু একই বস্তুতে নয়</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-title">⚡ গুরুত্বপূর্ণ সূত্র</div>
+    <div class="formula-item">বল: F = ma (SI একক: Newton = kg·m/s²)</div>
+    <div class="formula-item">রৈখিক ভরবেগ: p = mv</div>
+    <div class="formula-item">বলের আবেগ: J = F·t = Δp = m(v−u)</div>
+    <div class="formula-item">ঘর্ষণ বল: f = μN (μ = ঘর্ষণ সহগ, N = স্বাভাবিক বল)</div>
+    <div class="formula-item">কেন্দ্রমুখী বল: F<sub>c</sub> = mv²/r = mω²r</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔄 ভরবেগের সংরক্ষণ সূত্র</div>
+    <div class="section-body">
+      <div class="key-points">
+        <div class="kp-title">সূত্র ও শর্ত</div>
+        <ul>
+          <li>বাহ্যিক বল শূন্য হলে: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</li>
+          <li>স্থিতিস্থাপক সংঘর্ষ: ভরবেগ + গতিশক্তি উভয়ই সংরক্ষিত</li>
+          <li>অস্থিতিস্থাপক সংঘর্ষ: শুধু ভরবেগ সংরক্ষিত, KE কমে</li>
+          <li>পূর্ণ অস্থিতিস্থাপক: দুটো বস্তু একসাথে চলে (v = m₁u₁/m₁+m₂)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section">
+      <div class="section-title">📐 বলের প্রকারভেদ</div>
+      <div class="section-body" style="font-size:12px;">
+        <table>
+          <tr><th>বলের ধরন</th><th>বৈশিষ্ট্য</th></tr>
+          <tr><td>মহাকর্ষ বল</td><td>F = Gm₁m₂/r²</td></tr>
+          <tr><td>স্বাভাবিক বল</td><td>তলের লম্ব দিকে</td></tr>
+          <tr><td>ঘর্ষণ বল</td><td>গতির বিপরীতে</td></tr>
+          <tr><td>টান বল</td><td>দড়ি/তারের মাধ্যমে</td></tr>
+          <tr><td>স্প্রিং বল</td><td>F = −kx (হুকের সূত্র)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">🏋️ আটউডের যন্ত্র</div>
+      <div class="section-body" style="font-size:12px;">
+        <div class="formula-box">
+          <div class="formula-title">সূত্র (m₁ > m₂)</div>
+          <div class="formula-item">a = (m₁−m₂)g / (m₁+m₂)</div>
+          <div class="formula-item">T = 2m₁m₂g / (m₁+m₂)</div>
+        </div>
+        <div class="key-points">
+          <div class="kp-title">মনে রাখো</div>
+          <ul>
+            <li>দুটো ভার একই দড়িতে</li>
+            <li>ভারী দিক নামে, হালকা ওঠে</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>⚠️ পরীক্ষার টিপ:</strong>
+    Free Body Diagram (FBD) আঁকো। প্রতিটি বস্তুর উপর সব বল আলাদা করো। তারপর F = ma প্রয়োগ করো।
+  </div>
+</div>
+
+<!-- ===== PAGE 3: অধ্যায় ৫ - কাজ, শক্তি ও ক্ষমতা ===== -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-number">Physics 1st Paper • অধ্যায় ৫</div>
+    <div class="chapter-title">কাজ, শক্তি ও ক্ষমতা (Work, Energy & Power)</div>
+    <div class="chapter-subject">শক্তির রূপান্তর ও সংরক্ষণ</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📌 কাজ (Work)</div>
+    <div class="section-body">
+      <div class="definition-box">
+        <div class="def-title">সংজ্ঞা</div>
+        বল প্রয়োগের ফলে বলের দিকে সরণ হলে কাজ সম্পন্ন হয়। স্কেলার রাশি।
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">সূত্র</div>
+        <div class="formula-item">W = Fs cosθ (θ = বল ও সরণের মধ্যবর্তী কোণ)</div>
+        <div class="formula-item">W = F⃗ · s⃗ (ডট গুণফল)</div>
+        <div class="formula-item">একক: Joule (J) = N·m = kg·m²/s²</div>
+        <div class="formula-item">θ = 0° → W সর্বোচ্চ | θ = 90° → W = 0 | θ = 180° → W ঋণাত্মক</div>
+      </div>
+      <div class="tip-box">
+        স্বাভাবিক বল ও কেন্দ্রমুখী বল কোনো কাজ করে না (কারণ সরণের লম্ব দিকে)।
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚡ শক্তি (Energy)</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="formula-box">
+          <div class="formula-title">গতিশক্তি (Kinetic Energy)</div>
+          <div class="formula-item">KE = ½mv²</div>
+          <div class="formula-item">KE = p²/2m (ভরবেগ দিয়ে)</div>
+          <div class="formula-item">কাজ-শক্তি উপপাদ্য: W = ΔKE</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">স্থিতিশক্তি (Potential Energy)</div>
+          <div class="formula-item">মহাকর্ষীয়: PE = mgh</div>
+          <div class="formula-item">স্থিতিস্থাপক: PE = ½kx²</div>
+          <div class="formula-item">মহাকর্ষীয়: U = −Gm₁m₂/r</div>
+        </div>
+      </div>
+      <div class="key-points">
+        <div class="kp-title">শক্তির সংরক্ষণ সূত্র</div>
+        <ul>
+          <li>KE + PE = ধ্রুবক (রক্ষণশীল বলের ক্ষেত্রে)</li>
+          <li>½mv₁² + mgh₁ = ½mv₂² + mgh₂</li>
+          <li>মহাকর্ষ, স্প্রিং বল → রক্ষণশীল বল</li>
+          <li>ঘর্ষণ → অরক্ষণশীল বল (তাপ উৎপন্ন করে)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔌 ক্ষমতা (Power)</div>
+    <div class="section-body">
+      <div class="formula-box">
+        <div class="formula-title">সূত্র</div>
+        <div class="formula-item">P = W/t = কাজ / সময়</div>
+        <div class="formula-item">P = Fv (বল × বেগ)</div>
+        <div class="formula-item">একক: Watt (W) = J/s</div>
+        <div class="formula-item">1 অশ্বশক্তি (HP) = 746 W</div>
+        <div class="formula-item">1 kWh = 3.6 × 10⁶ J</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📊 দক্ষতা (Efficiency)</div>
+    <div class="section-body">
+      <div class="formula-box">
+        <div class="formula-title">সূত্র</div>
+        <div class="formula-item">η = (প্রকৃত কার্যকর কাজ / মোট সরবরাহকৃত কাজ) × 100%</div>
+        <div class="formula-item">η = P<sub>output</sub> / P<sub>input</sub> × 100%</div>
+        <div class="formula-item">সর্বোচ্চ দক্ষতা = 100% (আদর্শ ক্ষেত্রে, বাস্তবে অসম্ভব)</div>
+      </div>
+      <div class="tip-box">
+        <strong>⚠️ গুরুত্বপূর্ণ:</strong> শক্তি সৃষ্টি বা ধ্বংস হয় না, শুধু রূপান্তরিত হয় — এটাই শক্তির সংরক্ষণ সূত্র।
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: চল তড়িৎ ===== -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-number">Physics 2nd Paper • অধ্যায় ৩</div>
+    <div class="chapter-title">চল তড়িৎ (Current Electricity)</div>
+    <div class="chapter-subject">বিদ্যুৎ প্রবাহ, রোধ ও বর্তনী</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📌 মূল ধারণা ও সংজ্ঞা</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="definition-box">
+          <div class="def-title">তড়িৎ প্রবাহ (Current)</div>
+          একক সময়ে পরিবাহীর যেকোনো প্রস্থচ্ছেদের মধ্য দিয়ে যে পরিমাণ আধান প্রবাহিত হয়।
+          <br>I = Q/t; একক: Ampere (A)
+        </div>
+        <div class="definition-box">
+          <div class="def-title">বিভব পার্থক্য (Potential Difference)</div>
+          একক ধনাত্মক আধানকে এক বিন্দু থেকে অন্য বিন্দুতে নিয়ে যেতে কৃতকাজ।
+          <br>V = W/Q; একক: Volt (V)
+        </div>
+        <div class="definition-box">
+          <div class="def-title">রোধ (Resistance)</div>
+          তড়িৎ প্রবাহে বাধা। R = V/I; একক: Ohm (Ω)
+          <br>R = ρL/A (ρ = আপেক্ষিক রোধ)
+        </div>
+        <div class="definition-box">
+          <div class="def-title">EMF (তড়িচ্চালক শক্তি)</div>
+          উৎস প্রতি একক আধানে যত শক্তি সরবরাহ করে।
+          <br>ε = W/Q; Terminal voltage: V = ε − Ir
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-title">⚡ ওহমের সূত্র ও রোধ সংযোগ</div>
+    <div class="formula-item">ওহমের সূত্র: V = IR (তাপমাত্রা স্থির থাকলে)</div>
+    <div class="formula-item">শ্রেণি সংযোগ: R = R₁ + R₂ + R₃ (একই প্রবাহ, ভিন্ন বিভব)</div>
+    <div class="formula-item">সমান্তরাল সংযোগ: 1/R = 1/R₁ + 1/R₂ + 1/R₃ (ভিন্ন প্রবাহ, একই বিভব)</div>
+    <div class="formula-item">দুটির সমান্তরাল: R = R₁R₂/(R₁+R₂)</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔌 কির্শফের সূত্র (Kirchhoff's Laws)</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="key-points">
+          <div class="kp-title">KCL (তড়িৎ প্রবাহ সূত্র)</div>
+          <ul>
+            <li>জংশনে প্রবেশকারী = বাহির হওয়া প্রবাহ</li>
+            <li>ΣI = 0 (আধানের সংরক্ষণ)</li>
+          </ul>
+        </div>
+        <div class="key-points">
+          <div class="kp-title">KVL (বিভব সূত্র)</div>
+          <ul>
+            <li>লুপে মোট EMF = মোট ভোল্টেজ পতন</li>
+            <li>ΣV = 0</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💡 তড়িৎ ক্ষমতা ও তাপ (Electrical Power & Heat)</div>
+    <div class="section-body">
+      <div class="formula-box">
+        <div class="formula-title">সূত্রসমূহ</div>
+        <div class="formula-item">P = VI = I²R = V²/R (একক: Watt)</div>
+        <div class="formula-item">জুলের তাপীয় সূত্র: H = I²Rt (একক: Joule)</div>
+        <div class="formula-item">H = VIt = V²t/R = Pt</div>
+        <div class="formula-item">১ ক্যালরি = 4.2 J; J = 4.2 J/cal (যান্ত্রিক তুল্যতা)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌡️ হুইটস্টোন ব্রিজ ও পটেনশিওমিটার</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="formula-box">
+          <div class="formula-title">হুইটস্টোন ব্রিজ (সাম্যাবস্থা)</div>
+          <div class="formula-item">P/Q = R/S</div>
+          <div class="formula-item">গ্যালভানোমিটারে কোনো প্রবাহ নেই</div>
+          <div class="formula-item">অজানা রোধ নির্ণয়ে ব্যবহৃত হয়</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">পটেনশিওমিটার</div>
+          <div class="formula-item">ε₁/ε₂ = l₁/l₂ (দৈর্ঘ্যের অনুপাত)</div>
+          <div class="formula-item">EMF তুলনায় ও অভ্যন্তরীণ রোধ নির্ণয়ে ব্যবহৃত</div>
+          <div class="formula-item">প্রবাহ টানে না → নির্ভুল পরিমাপ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>⚠️ পরীক্ষার টিপ:</strong>
+    শ্রেণি সংযোগে ছোট রোধ প্রভাব কম; সমান্তরালে বড় রোধ প্রভাব কম। Terminal voltage সর্বদা EMF এর চেয়ে কম (যদি না বাইরের উৎস থেকে চার্জ হয়)।
+  </div>
+</div>
+
+<!-- ===== PAGE 5: আধুনিক পদার্থবিজ্ঞান ===== -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-number">Physics 2nd Paper • অধ্যায় ৮</div>
+    <div class="chapter-title">আধুনিক পদার্থবিজ্ঞানের সূচনা (Modern Physics)</div>
+    <div class="chapter-subject">কোয়ান্টাম তত্ত্ব, আলোর দ্বৈত প্রকৃতি ও আপেক্ষিকতা</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌈 ফটোতড়িৎ ক্রিয়া (Photoelectric Effect)</div>
+    <div class="section-body">
+      <div class="definition-box">
+        <div class="def-title">সংজ্ঞা</div>
+        ধাতুর পৃষ্ঠে আলো পড়লে ইলেকট্রন নির্গত হওয়ার ঘটনা। আইনস্টাইন ব্যাখ্যা করেন (১৯০৫)।
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">সূত্রসমূহ</div>
+        <div class="formula-item">ফোটনের শক্তি: E = hf = hc/λ</div>
+        <div class="formula-item">আইনস্টাইনের সমীকরণ: hf = φ + ½mv²<sub>max</sub></div>
+        <div class="formula-item">নিরোধক বিভব: eV₀ = ½mv²<sub>max</sub></div>
+        <div class="formula-item">প্লাংকের ধ্রুবক: h = 6.626 × 10⁻³⁴ J·s</div>
+        <div class="formula-item">দেহলি কম্পাঙ্ক: f₀ = φ/h (এর নিচে ক্রিয়া হয় না)</div>
+      </div>
+      <div class="key-points">
+        <div class="kp-title">গুরুত্বপূর্ণ তথ্য</div>
+        <ul>
+          <li>প্রবাহ তীব্রতার উপর নির্ভর করে, কম্পাঙ্কের উপর নয়</li>
+          <li>সর্বোচ্চ KE কম্পাঙ্কের উপর নির্ভর করে, তীব্রতার উপর নয়</li>
+          <li>দেহলি কম্পাঙ্কের নিচে আলো পড়লে কোনো ইলেকট্রন নির্গত হয় না</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌊 আলোর দ্বৈত প্রকৃতি ও ডি-ব্রগলি তরঙ্গ</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="formula-box">
+          <div class="formula-title">ফোটনের বৈশিষ্ট্য</div>
+          <div class="formula-item">E = hf = pc</div>
+          <div class="formula-item">ভরবেগ: p = h/λ = E/c</div>
+          <div class="formula-item">বিশ্রামে ভর শূন্য</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">ডি-ব্রগলি তরঙ্গদৈর্ঘ্য</div>
+          <div class="formula-item">λ = h/mv = h/p</div>
+          <div class="formula-item">ইলেকট্রনের জন্য: λ = h/√(2mKE)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🚀 আইনস্টাইনের বিশেষ আপেক্ষিকতা</div>
+    <div class="section-body">
+      <div class="key-points">
+        <div class="kp-title">দুটি মূল স্বীকার্য</div>
+        <ul>
+          <li>সব জড় প্রসঙ্গকাঠামোয় পদার্থবিজ্ঞানের সূত্র একই</li>
+          <li>শূন্যে আলোর বেগ (c) সব প্রসঙ্গকাঠামোয় ধ্রুবক (3 × 10⁸ m/s)</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">আপেক্ষিকতার ফলাফল</div>
+        <div class="formula-item">দৈর্ঘ্য সংকোচন: L = L₀√(1 − v²/c²)</div>
+        <div class="formula-item">কাল প্রসারণ: t = t₀/√(1 − v²/c²)</div>
+        <div class="formula-item">ভর-শক্তি সম্পর্ক: E = mc²</div>
+        <div class="formula-item">আপেক্ষিক ভর: m = m₀/√(1 − v²/c²)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>⚠️ পরীক্ষার টিপ:</strong>
+    ফটোতড়িৎ ক্রিয়ায় আলোর তরঙ্গ তত্ত্ব ব্যর্থ কারণ: তাৎক্ষণিক নির্গমন ব্যাখ্যা করতে পারে না, দেহলি কম্পাঙ্ক ব্যাখ্যা করতে পারে না।
+  </div>
+</div>
+
+<!-- ===== PAGE 6: পরমাণুর মডেল ও নিউক্লিয়ার ===== -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-number">Physics 2nd Paper • অধ্যায় ৯</div>
+    <div class="chapter-title">পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান</div>
+    <div class="chapter-subject">পরমাণুর গঠন, তেজস্ক্রিয়তা ও নিউক্লিয়ার বিক্রিয়া</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚛️ পরমাণুর মডেলসমূহ</div>
+    <div class="section-body">
+      <table>
+        <tr><th>মডেল</th><th>বিজ্ঞানী</th><th>বৈশিষ্ট্য</th><th>সীমাবদ্ধতা</th></tr>
+        <tr><td>প্লাম পুডিং</td><td>থমসন (১৮৯৮)</td><td>ধনাত্মক গোলকে ইলেকট্রন</td><td>α কণা পরীক্ষা ব্যাখ্যা নেই</td></tr>
+        <tr><td>নিউক্লিয়ার মডেল</td><td>রাদারফোর্ড (১৯১১)</td><td>ক্ষুদ্র ঘন নিউক্লিয়াস</td><td>স্থিতিশীলতা ব্যাখ্যা নেই</td></tr>
+        <tr><td>কোয়ান্টাম মডেল</td><td>বোর (১৯১৩)</td><td>নির্দিষ্ট কক্ষপথ, শক্তিস্তর</td><td>বহু ইলেকট্রন পরমাণুতে ব্যর্থ</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔵 বোরের হাইড্রোজেন মডেল</div>
+    <div class="section-body">
+      <div class="key-points">
+        <div class="kp-title">বোরের স্বীকার্য</div>
+        <ul>
+          <li>ইলেকট্রন নির্দিষ্ট কক্ষপথে ঘোরে, শক্তি বিকিরণ করে না</li>
+          <li>কৌণিক ভরবেগ: mvr = nh/2π (n = 1,2,3...)</li>
+          <li>শক্তি পরিবর্তনে ফোটন নির্গত/শোষিত হয়: hf = E₂ − E₁</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">সূত্রসমূহ</div>
+        <div class="formula-item">কক্ষপথের ব্যাসার্ধ: r<sub>n</sub> = n²a₀ (a₀ = 0.529 Å = বোর ব্যাসার্ধ)</div>
+        <div class="formula-item">শক্তিস্তর: E<sub>n</sub> = −13.6/n² eV</div>
+        <div class="formula-item">ভূমিস্তর (n=1): E₁ = −13.6 eV</div>
+        <div class="formula-item">আয়নিকরণ শক্তি = 13.6 eV</div>
+        <div class="formula-item">তরঙ্গদৈর্ঘ্য: 1/λ = R(1/n₁² − 1/n₂²) [R = রিডবার্গ ধ্রুবক]</div>
+      </div>
+      <div class="tip-box">
+        n=2→1: Lyman শ্রেণি (UV) | n=3→2: Balmer (দৃশ্যমান) | n=4→3: Paschen (IR)
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">☢️ তেজস্ক্রিয়তা (Radioactivity)</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div>
+          <table>
+            <tr><th>বিকিরণ</th><th>কণা</th><th>ভেদন ক্ষমতা</th><th>আয়নন</th></tr>
+            <tr><td>α (আলফা)</td><td>²He⁴ নিউক্লিয়াস</td><td>সর্বনিম্ন</td><td>সর্বোচ্চ</td></tr>
+            <tr><td>β (বিটা)</td><td>ইলেকট্রন/পজিট্রন</td><td>মাঝারি</td><td>মাঝারি</td></tr>
+            <tr><td>γ (গামা)</td><td>ফোটন (EM তরঙ্গ)</td><td>সর্বোচ্চ</td><td>সর্বনিম্ন</td></tr>
+          </table>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">তেজস্ক্রিয় ক্ষয় সূত্র</div>
+          <div class="formula-item">N = N₀e<sup>−λt</sup></div>
+          <div class="formula-item">অর্ধজীবন: T½ = 0.693/λ</div>
+          <div class="formula-item">N = N₀(½)<sup>t/T½</sup></div>
+          <div class="formula-item">সক্রিয়তা: A = λN</div>
+          <div class="formula-item">একক: Becquerel (Bq) বা Curie (Ci)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💥 নিউক্লিয়ার বিক্রিয়া (Nuclear Reactions)</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="definition-box">
+          <div class="def-title">ফিশন (Fission) — বিভাজন</div>
+          ভারী নিউক্লিয়াস ভেঙে ছোট নিউক্লিয়াস তৈরি।
+          <br>²³⁵U + n → ⁹²Kr + ¹⁴¹Ba + 3n + শক্তি
+          <br><strong>পারমাণবিক বোমা ও রিঅ্যাক্টর</strong>
+        </div>
+        <div class="definition-box">
+          <div class="def-title">ফিউশন (Fusion) — সংযোজন</div>
+          ছোট নিউক্লিয়াস মিলে বড় নিউক্লিয়াস তৈরি।
+          <br>²H + ³H → ⁴He + n + শক্তি
+          <br><strong>সূর্যের শক্তির উৎস, হাইড্রোজেন বোমা</strong>
+        </div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">ভর ত্রুটি ও বন্ধন শক্তি</div>
+        <div class="formula-item">ভর ত্রুটি: Δm = (Zmp + Nmn) − M (পরিমাপ করা ভর)</div>
+        <div class="formula-item">বন্ধন শক্তি: BE = Δmc² (Einstein's E = mc²)</div>
+        <div class="formula-item">প্রতি নিউক্লিয়ন বন্ধন শক্তি = BE/A (স্থায়িত্বের পরিমাপ)</div>
+        <div class="formula-item">Fe-56 তে সর্বোচ্চ — সবচেয়ে স্থায়ী নিউক্লিয়াস</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>⚠️ সংরক্ষণ সূত্র:</strong> নিউক্লিয়ার বিক্রিয়ায় প্রোটন সংখ্যা (Z), ভর সংখ্যা (A), শক্তি, ভরবেগ ও আধান সংরক্ষিত থাকে।
+  </div>
+</div>
+
+<!-- FINAL SUMMARY PAGE -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-number">সারসংক্ষেপ</div>
+    <div class="chapter-title">🎯 পরীক্ষার জন্য দ্রুত রিভিশন</div>
+    <div class="chapter-subject">সব অধ্যায়ের গুরুত্বপূর্ণ সূত্র একনজরে</div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="formula-box">
+        <div class="formula-title">📘 গতিবিদ্যা</div>
+        <div class="formula-item">v = u + at</div>
+        <div class="formula-item">s = ut + ½at²</div>
+        <div class="formula-item">v² = u² + 2as</div>
+        <div class="formula-item">H = u²sin²θ/2g; R = u²sin2θ/g</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">📘 নিউটনিয়ান বলবিদ্যা</div>
+        <div class="formula-item">F = ma; p = mv; J = Δp</div>
+        <div class="formula-item">f = μN; F<sub>c</sub> = mv²/r</div>
+        <div class="formula-item">ভরবেগ সংরক্ষণ: Σpᵢ = Σpf</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">📘 কাজ, শক্তি, ক্ষমতা</div>
+        <div class="formula-item">W = Fs cosθ</div>
+        <div class="formula-item">KE = ½mv²; PE = mgh</div>
+        <div class="formula-item">P = W/t = Fv</div>
+      </div>
+    </div>
+    <div>
+      <div class="formula-box">
+        <div class="formula-title">📗 চল তড়িৎ</div>
+        <div class="formula-item">V = IR; P = I²R = V²/R</div>
+        <div class="formula-item">H = I²Rt; R = ρL/A</div>
+        <div class="formula-item">P/Q = R/S (হুইটস্টোন)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">📗 আধুনিক পদার্থবিজ্ঞান</div>
+        <div class="formula-item">E = hf = hc/λ; p = h/λ</div>
+        <div class="formula-item">hf = φ + KE<sub>max</sub></div>
+        <div class="formula-item">E = mc²; L = L₀√(1−v²/c²)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">📗 পরমাণু ও নিউক্লিয়ার</div>
+        <div class="formula-item">E<sub>n</sub> = −13.6/n² eV</div>
+        <div class="formula-item">r<sub>n</sub> = n²a₀</div>
+        <div class="formula-item">N = N₀e<sup>−λt</sup>; T½ = 0.693/λ</div>
+        <div class="formula-item">BE = Δmc²</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-points" style="margin-top:20px;">
+    <div class="kp-title">🌟 সর্বোচ্চ গুরুত্বের বিষয়সমূহ</div>
+    <ul>
+      <li><strong>গতিবিদ্যা:</strong> প্রক্ষেপণ গতির সূত্র ও গ্রাফ বিশ্লেষণ</li>
+      <li><strong>বলবিদ্যা:</strong> নিউটনের ৩ সূত্র, ভরবেগের সংরক্ষণ, সংঘর্ষের প্রকারভেদ</li>
+      <li><strong>কাজ-শক্তি:</strong> কাজ-শক্তি উপপাদ্য, শক্তির সংরক্ষণ সূত্র</li>
+      <li><strong>চল তড়িৎ:</strong> কির্শফের সূত্র, হুইটস্টোন ব্রিজ, জুলের তাপীয় সূত্র</li>
+      <li><strong>আধুনিক পদার্থবিজ্ঞান:</strong> ফটোতড়িৎ ক্রিয়া, আপেক্ষিকতার ফলাফল</li>
+      <li><strong>নিউক্লিয়ার:</strong> বোরের মডেল, অর্ধজীবন, ফিশন-ফিউশন পার্থক্য</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:30px; padding:20px; background:#f0f4ff; border-radius:10px;">
+    <p style="font-size:20px; margin-bottom:8px;">🍀 পরীক্ষায় অনেক ভালো করো!</p>
+    <p style="color:#666; font-size:13px;">Physics 1st & 2nd Paper — Year Final Exam</p>
+    <p style="color:#e94560; font-size:12px; margin-top:8px;">NCTB পাঠ্যক্রম অনুযায়ী</p>
+  </div>
+</div>
+
+</body>
+</html>
